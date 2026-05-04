@@ -1,0 +1,123 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type VocabularyAlternative = 
+ record {
+   alternatives: vec AlternativeTranslation;
+   word: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   displayName: text;
+   joinedAt: Timestamp;
+   learningLanguage: text;
+   nativeLanguage: text;
+ };
+type UserId = principal;
+type TranslationResult = 
+ record {
+   matches: vec TranslationMatch;
+   responseStatus: nat;
+   translatedText: text;
+ };
+type TranslationMatch = 
+ record {
+   quality: text;
+   translation: text;
+   usage: nat;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type QuestionWithAnswers = 
+ record {
+   answers: vec Answer;
+   question: Question;
+ };
+type QuestionId = nat;
+type Question = 
+ record {
+   answerCount: nat;
+   authorId: UserId;
+   createdAt: Timestamp;
+   id: QuestionId;
+   languageTag: opt text;
+   "text": text;
+ };
+type PaginatedQuestions = 
+ record {
+   nextOffset: opt nat;
+   questions: vec Question;
+   total: nat;
+ };
+type Correction = 
+ record {
+   corrected: text;
+   explanation: text;
+   original: text;
+ };
+type AnswerId = nat;
+type Answer = 
+ record {
+   authorId: UserId;
+   createdAt: Timestamp;
+   id: AnswerId;
+   questionId: QuestionId;
+   "text": text;
+ };
+type AlternativeTranslation = 
+ record {
+   "text": text;
+   translation: text;
+ };
+type AIAssistResult = 
+ record {
+   correctedText: text;
+   corrections: vec Correction;
+   vocabularyAlternatives: vec VocabularyAlternative;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createQuestion: ("text": text, languageTag: opt text) -> (Question);
+  getAIAssist: (inputText: text) -> (AIAssistResult);
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getMyQuestions: () -> (vec Question) query;
+  getQuestion: (id: QuestionId) -> (opt QuestionWithAnswers) query;
+  getUserProfile: (userId: principal) -> (opt UserProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  listQuestions: (offset: nat, limit: nat) -> (PaginatedQuestions) query;
+  postAnswer: (questionId: QuestionId, "text": text) -> (Answer);
+  saveCallerUserProfile: (displayName: text, nativeLanguage: text,
+   learningLanguage: text) -> ();
+  searchQuestions: (keyword: text) -> (vec Question) query;
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  transformTranslation: (input: TransformationInput) ->
+   (TransformationOutput) query;
+  translateText: ("text": text, sourceLang: text, targetLang: text) ->
+   (TranslationResult);
+}

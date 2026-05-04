@@ -1,0 +1,22 @@
+{
+  "overview": "LingoKey AI is a multilingual language learning platform for Indian users featuring a ChatGPT-style AI chat assistant, Reverso-style translator with 25+ languages, community Q&A feed, and user profiles — all in a clean, modern dark UI with teal accents.",
+  "features": [
+    "ChatGPT-style conversational AI chat with message bubbles, typing indicator, and copy support",
+    "General-purpose AI responses — ask anything in any language",
+    "Reverso-style dual-panel translator with 25+ languages and text-to-speech",
+    "Community Q&A feed for language questions with search and filtering",
+    "User profiles with learning language preferences",
+    "Modern dark theme with teal/green accents applied consistently across all pages"
+  ],
+  "category": "productivity",
+  "tags": [
+    "language-learning",
+    "ai-chat",
+    "translation",
+    "hinglish",
+    "multilingual",
+    "indian-languages",
+    "community"
+  ],
+  "last_updated": "2026-05-04T12:54:52.344Z"
+}

@@ -1,0 +1,85 @@
+// Version: 1.0.0
+type AIAssistResult__139821160 =
+  {
+    correctedText : Text;
+    corrections : [Correction__421807653];
+    vocabularyAlternatives : [VocabularyAlternative__202310678]
+  };
+type AICacheKey__323471589 = Text;
+type AlternativeTranslation__1004960900 = {text : Text; translation : Text};
+type AnswerId__490031718 = Nat;
+type Answer__1039114450 =
+  {
+    authorId : UserId__204104867;
+    createdAt : Timestamp__615757139;
+    id : AnswerId__490031718;
+    questionId : QuestionId__354121960;
+    text : Text
+  };
+type Correction__421807653 =
+  {corrected : Text; explanation : Text; original : Text};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type QuestionId__354121960 = Nat;
+type QuestionInternal__608379391 =
+  {
+    answers : [Answer__1039114450];
+    authorId : UserId__204104867;
+    createdAt : Timestamp__615757139;
+    id : QuestionId__354121960;
+    languageTag : ?Text;
+    text : Text
+  };
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type Timestamp__615757139 = Time__900049286;
+type UserId__204104867 = Principal;
+type UserProfile__649859283 =
+  {
+    displayName : Text;
+    joinedAt : Timestamp__615757139;
+    learningLanguage : Text;
+    nativeLanguage : Text
+  };
+type UserRole__1073662873 = {#admin; #guest; #user};
+type VocabularyAlternative__202310678 =
+  {alternatives : [AlternativeTranslation__1004960900]; word : Text};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable aiCache :
+    {
+      var root :
+        Node__46230540<AICacheKey__323471589, AIAssistResult__139821160>;
+      var size : Nat__490723111
+    };
+  stable var nextAnswerId : Nat;
+  stable var nextQuestionId : Nat;
+  stable questions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?QuestionInternal__608379391]];
+      var elementIndex : Nat__490723111
+    };
+  stable userProfiles :
+    {
+      var root : Node__46230540<Principal, UserProfile__649859283>;
+      var size : Nat__490723111
+    }
+};
